@@ -268,6 +268,7 @@ line reference.
 - [Combat buff policy](docs/guides/combat-buffs.md): opt-in native restoration, safe recovery, and verified departure requirements
 - [The routine language](docs/guides/routines.md): the words, the spell syntax, the maneuvers, every modifier
 - [Architecture](docs/guides/architecture.md): the pieces, the tick, actions, World, events, travel, groups, the watchdogs
+- [Flowcharts](docs/flows/README.md): one chart per scenario - the tick, a hunt, stuns, fleeing, group rests, deaths, bounties, bandits, looting
 - [Extending the engine](docs/guides/extending.md): adding an action, a routine word, a behavior, a World reader
 - [Troubleshooting](docs/guides/troubleshooting.md): the lines, the stops, common causes, what to report
 - [Contributing](docs/guides/contributing.md): the flow, the conventions, review
