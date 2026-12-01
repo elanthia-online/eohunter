@@ -1658,6 +1658,55 @@ RSpec.describe EO::Engine::Behaviors::Rest, 'with a group' do
     expect(sent).to eq(['unhide'])
     expect(orders_sent).to eq([:follow_now])
   end
+
+  describe 'before the fog' do
+    let(:trips) { [] }
+    let(:fogged) { [] }
+    let(:sent) { [] }
+    let(:rest) do
+      described_class.new(policy: policy, travel: ->(r) { trips << r; true }, fog: ->(_p, _r) { fogged << true; true }, scripts: scripts,
+                          stance: ->(_s) { true }, group: leader, clock: clock, fog_ready: ->(_p) { true }, hands: ->(_op) {})
+    end
+
+    before do
+      group_policy.regroup_before_fog = true
+      allow_any_instance_of(EO::Engine::Actions::Command).to receive(:send_through_ladder) { |_a, cmd| sent << cmd; 'ok' }
+    end
+
+    it 'fogs from here with regroup_before_fog off' do
+      group_policy.regroup_before_fog = false
+      hub.report('Bob', report('Bob', rest_reason: 'fried.', room: 7))
+      room.players = []
+      expect(rest.send(:regrouping?, world)).to be false
+    end
+
+    it 'goes to a follower left in another room, then fogs with them' do
+      hub.report('Bob', report('Bob', rest_reason: 'wounded.', wounded: true, room: 7))
+      room.players = []
+      expect(rest.wants_control?(world)).to be true
+      run_until(:fetch)
+      rest.tick(world) # the walk there
+      expect(trips).to eq([7])
+      expect(fogged).to be_empty
+      room.id = 7
+      room.players = [player('Bob')]
+      3.times { rest.tick(world) }
+      expect(fogged.size).to eq(1)
+    end
+
+    it 'groups a follower here but out of the group before it fogs' do
+      hub.report('Bob', report('Bob', rest_reason: 'wounded.', wounded: true))
+      world.group_nouns = []
+      rest.wants_control?(world)
+      run_until(:fog)
+      rest.tick(world)
+      expect(sent).to include('group Bob')
+      expect(fogged).to be_empty
+      world.group_nouns = ['Bob']
+      rest.tick(world)
+      expect(fogged.size).to eq(1)
+    end
+  end
 end
 
 RSpec.describe EO::Engine::Behaviors::Loot, 'with a group' do

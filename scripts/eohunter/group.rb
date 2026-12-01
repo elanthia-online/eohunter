@@ -55,10 +55,14 @@ module EO::Engine
     #   @return [Boolean] the least encumbered member loots
     # @!attribute fried_trigger
     #   @return [Array<String>] "any", "all", or the names whose frying rests the group
+    # @!attribute regroup_before_fog
+    #   @return [Boolean] before a fog the leader goes to a follower in another
+    #     room and GROUPs one who fell out of the group
     Policy = Struct.new(:independent_travel, :independent_return, :group_deader, :looter, :quiet_followers,
-                        :never_loot, :random_loot, :fried_trigger, :final_looter, keyword_init: true) do
+                        :never_loot, :random_loot, :fried_trigger, :final_looter, :regroup_before_fog, keyword_init: true) do
       def initialize(independent_travel: false, independent_return: false, group_deader: false, looter: nil,
-                     quiet_followers: true, never_loot: [], random_loot: false, fried_trigger: ['any'], final_looter: nil) = super
+                     quiet_followers: true, never_loot: [], random_loot: false, fried_trigger: ['any'], final_looter: nil,
+                     regroup_before_fog: false) = super
 
       # The never_loot setting as strings, whatever the profile gave.
       #
@@ -1191,7 +1195,6 @@ module EO::Engine
         grouped = world.group_nouns
         online.all? { |n| here.include?(n) && grouped.include?(n) }
       end
-
       # The barriers the leader holds on, each answered from the followers'
       # own reports rather than from anything the leader can see. Only
       # online members are consulted, so a follower that has gone quiet
@@ -2587,6 +2590,14 @@ module EO::Engine
         @rejoin = false
         nil
       end
+
+      # With the leader but out of the group (a charge broke it): the JOIN
+      # comes before pulling or aiding anyone, since a fog takes only the
+      # group.
+      #
+      # @param world [World]
+      # @return [Boolean]
+      def rejoin_due?(world) = !@independent && leader_here?(world) && !grouped?(world)
 
       private
 

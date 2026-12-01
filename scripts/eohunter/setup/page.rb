@@ -103,7 +103,7 @@ module EO
           ['Death', %w[dead_man_switch depart_switch]]
         ],
         'team'      => [
-          ['Travel', %w[independent_travel independent_return group_strict_movement]],
+          ['Travel', %w[independent_travel independent_return group_strict_movement group_regroup_before_fog]],
           ['Looting', [%w[ma_looter final_looter], 'never_loot', 'random_loot']],
           ['Coordination', %w[group_deader quiet_followers group_fried_trigger]],
           ['A member dies', %w[group_member_died group_bring_by]]

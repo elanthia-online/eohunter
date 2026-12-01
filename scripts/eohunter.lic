@@ -931,10 +931,12 @@ module EOHunter
     loadout = E::Behaviors::Loadout.new(policy: profile.loadout_policy, selection: profile.loadout_selection,
                                         owner: assist, resting: -> { orders.resting? })
     cleanse_policy = profile.recovery_policy
-    aid = profile['group_aid'] ? E::Cleanse::Aid::Link.new(name: Char.name, source: -> { member.aid_roster }) : nil
+    # rejoining the group comes before aiding or pulling anyone (Follow#rejoin_due?)
+    aid = profile['group_aid'] ? E::Cleanse::Aid::Link.new(name: Char.name, source: -> { follow.rejoin_due?(world) ? {} : member.aid_roster }) : nil
     msg('info', 'Cleanse has nothing turned on for this hunt; set it on the Recovery page of ;eohunter setup.') if profile.recovery.empty? && !profile['troubadours_rally'] && aid.nil?
     cleanse = E::Behaviors::Cleanse.new(policy: cleanse_policy, travel: travel, aid: aid)
     survival = E::Behaviors::Survival.new(policy: profile.survival_policy, resting: -> { orders.resting? }, follower: true,
+                                          getting_out: -> { follow.rejoin_due?(world) },
                                           pull_requests: -> { member.pull_requests })
     flee = E::Behaviors::Flee.new(policy: profile.flee_policy, targets_policy: targets_policy, walker: walker,
                                   group_nouns: -> { world.group_nouns },

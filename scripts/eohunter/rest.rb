@@ -416,6 +416,8 @@ module EO::Engine
       HARMLESS = /dead|gone|stunned|sleeping|webbed|frozen|immobilized|held in place|calm|prone|lying/i
       # Seconds between follow_now orders while holding for followers
       REORDER = 10
+      # Seconds the fog waits to group a follower who is here
+      FOG_GROUP_WAIT = 5
       # Departure phases are outside the field recovery timeout.
       DEPARTURE_PHASES = %i[hunting_prep hunting_prep_own rally_out rally hunting_scripts signs hunting_scripts_own hunting_room arrived done].freeze
       # Seconds to wait for the followers to answer a signs order
@@ -781,6 +783,7 @@ module EO::Engine
         when :wait_followers then step_wait_followers(world)
         when :leave then step_leave(world)
         when :collect then step_collect(world)
+        when :fetch then step_room(world, @fetch[:room], :fog)
         when :fog then step_fog(world)
         when :custom_fog then step_custom_fog(world)
         when :disband then step_disband(world)
@@ -971,6 +974,7 @@ module EO::Engine
         @stuck = nil
         @any_wounded = @reason.to_s =~ /wounded/ || (grouped? && @group.any_wounded?) ? true : false
         @drag_refused = false
+        @fetched = []
         # wounded_return 'now': no wait on the followers' looting or
         # roundtime, the group goes as it is
         @phase = grouped? && !(@any_wounded && @policy.wounded_now?) ? :wait_followers : :leave
@@ -1077,6 +1081,29 @@ module EO::Engine
         @stance.call(@policy.wander_stance) if @policy.wander_stance
       end
 
+      # The fog takes only the group in this room. A follower somewhere
+      # else (a charge dragged us out of the room and the group) we go to,
+      # once each rest, since we can move and they may not; arriving, this
+      # runs again. One here but out of the group is grouped, by us, as a
+      # body is (step_collect), their own JOIN coming first on their side.
+      # After FOG_GROUP_WAIT the fog goes with whoever is grouped.
+      def regrouping?(world)
+        return false unless grouped? && @group.policy.regroup_before_fog && !@group.policy.independent_return
+
+        here = Array(world.room.players).map { |p| p.noun.to_s }
+        return true if fetch_missing(world, @group.online - here)
+
+        stray = here & (@group.online - world.group_nouns)
+        if stray.empty? || (@regroup_since && @clock.now - @regroup_since >= FOG_GROUP_WAIT)
+          @regroup_since = nil
+          return false
+        end
+        @regroup_since ||= @clock.now
+        stray.each { |name| Actions::Command.new(world, command: "group #{name}").call }
+        Events.emit(:waiting_for_followers, reason: :before_fog, room: world.room.id)
+        true
+      end
+
       # 7503: until the game's group is empty.
       def step_disband(world)
         @disband_ticks += 1
@@ -1091,6 +1118,8 @@ module EO::Engine
       # own command list, one line per tick (:custom_fog); 1-5 are the
       # Fog module's, one blocking call confirmed on the room changing.
       def step_fog(world)
+        return nil if regrouping?(world)
+
         @phase = after_fog
         collected = @collect
         @collect = nil
@@ -1287,6 +1316,7 @@ module EO::Engine
 
         @attempts = 0
         return body_unreachable(room) if @phase == :collect
+        return fetch_failed(room) if @phase == :fetch
         return fog_instead(world) if next_phase == :resting_prep && !@fog_tried && fog_now?
 
         Events.emit(:rest_stuck, room: room)
@@ -1294,6 +1324,31 @@ module EO::Engine
         @stuck = { room: room, back: @phase, retries: @stuck && @stuck[:room] == room ? @stuck[:retries] : nil }
         @phase = stuck_phase(next_phase)
         Actions::Result.new(status: :failed, reason: :could_not_reach)
+      end
+
+      # Off to the room a missing follower last reported, unless we
+      # already went for them this rest.
+      def fetch_missing(world, missing)
+        reports = @group.reports
+        name = missing.find do |n|
+          room = reports[n]&.room
+          !Array(@fetched).include?(n) && room && room.to_s != world.room.id.to_s
+        end
+        return false unless name
+
+        (@fetched ||= []) << name
+        @fetch = { name: name, room: reports[name].room }
+        Events.emit(:fetching_member, name: name, room: @fetch[:room])
+        @phase = :fetch
+        true
+      end
+
+      # No way to the missing follower's room: the fog goes from here.
+      def fetch_failed(room)
+        Events.emit(:fetch_unreachable, name: @fetch[:name], room: room)
+        @fetch = nil
+        @phase = :fog
+        Actions::Result.new(status: :failed, reason: :unreachable)
       end
 
       # The body's room has no way there (a death the sea carried off to

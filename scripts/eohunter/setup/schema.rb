@@ -25,7 +25,7 @@ module EO
                           wand_if_oom fresh_wand_container dead_wand_container
                           combat_buffs signs bless use_wracking wracking_spirit check_favor
                           preparations hunting_prep_commands hunting_scripts],
-        'team'      => %w[group_members independent_travel independent_return group_deader group_member_died group_bring_by ma_looter final_looter never_loot random_loot quiet_followers group_fried_trigger group_strict_movement]
+        'team'      => %w[group_members independent_travel independent_return group_deader group_member_died group_bring_by group_regroup_before_fog ma_looter final_looter never_loot random_loot quiet_followers group_fried_trigger group_strict_movement]
       }.freeze
 
       # Technical expressions and obsolete compatibility controls stay tucked
@@ -100,9 +100,10 @@ module EO
         'troubadours_rally'           => ['Rally the group (1040)', 'Troubadour\'s Rally when you are webbed, asleep, stunned or frozen, or a group member has an ailment.'],
         'group_aid'                   => ['Group aid', 'Help a group member who has an ailment you can cure. One who is stunned, webbed or asleep comes before your own poison; their poison or disease comes after yours.'],
         'group_deader'                => ['Stop for a dead member', 'Stop hunting when a group member dies.'],
+        'group_member_died'           => ['When a member dies', 'What the leader does when a follower dies. Bring goes back for the body and takes it home the way below.'],
+        'group_regroup_before_fog'    => ['Regroup before the fog', 'Before a fog home, go once to a follower left in another room, and group one here who fell out of the group.'],
         'wounded_return'              => ['When someone is wounded', 'How a wounded rest leaves the room. Applies to you and, in a group, to any member.'],
         'watchdog_return'             => ['Go home on a watchdog trip', 'When the watchdog trips with creatures in the room, return to rest instead of stopping the hunt there.'],
-        'group_member_died'           => ['When a member dies', 'What the leader does when a follower dies. Bring goes back for the body and takes it home the way below.'],
         'group_bring_by'              => ['Bring the body by', 'How Bring takes the body home. Drag empties your hands and drags it; fog groups it and uses your return method, only when that is known and affordable. The second way is used when a drag will not budge or the fog cannot go.'],
         'quiet_followers'             => ['Leader services first', 'Followers wait for the leader before starting their own rest.'],
         'never_loot'                  => ['Never loot', 'Characters who are never sent to loot. Comma separated.'],
