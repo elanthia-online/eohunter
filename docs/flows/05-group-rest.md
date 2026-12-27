@@ -16,7 +16,7 @@ flowchart TD
 ```
 
 - *When someone is wounded* set to **Leave at once** skips the wait for followers: the group goes as it is, the leader drags a member who cannot follow on a walk, and aid and pulls wait until the group is out.
-- With *Regroup before the fog* on, the leader first walks once to a follower in another room and groups one who fell out of the group, then fogs.
+- With *Regroup before the fog* on (and no independent return), the leader first walks once to a follower in another room and groups one who fell out of the group, then fogs; after a short wait the fog goes with whoever is grouped.
 - At the resting room the followers are left alone while their resting scripts run; the leader calls the group back together once everyone's prep is done. *Leader services first* decides whether the leader's prep runs before theirs or alongside.
 - A follower that stops answering is dropped from the wait with a "has stopped answering" notice.
 - A follower that dies is not a rest reason; it goes to the member-death path below.

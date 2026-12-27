@@ -20,6 +20,8 @@ flowchart LR
   C -- no --> H
 ```
 
+With no bandits profile set, the default profile is hunted when `keep_hunting` is on; otherwise the script stops with `no_profile`. `kill_bandits` hunts nothing but the bandits.
+
 Everything else comes from the profile as written: stances, signs, rest thresholds, the resting room and return method, loot, and recovery.
 
 ## In the code
