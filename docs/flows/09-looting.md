@@ -1,6 +1,6 @@
 # Looting a room
 
-With eloot as the loot script, eohunter runs libeo's looting pass on your eloot settings in its own process, one step per tick, so a fight can still interrupt it.
+With eloot as the loot script (`loot_script eloot`), eohunter runs libeo's looting pass on your eloot settings in its own process, one step per tick, so a fight can still interrupt it.
 
 ```mermaid
 flowchart TD
@@ -22,7 +22,7 @@ flowchart TD
 
 - An error inside the pass turns it off for the rest of the hunt and restores your hands.
 - Any loot script other than eloot runs as an ordinary script and is watched until it ends, and so does eloot given arguments.
-- With no loot script set and no eloot settings saved, each corpse gets a plain LOOT.
+- With no loot script set, each corpse gets a plain LOOT, whether or not eloot settings are saved, as in bigshot. With `eloot` set but no eloot settings saved, the script is run.
 
 ## In the code
 
