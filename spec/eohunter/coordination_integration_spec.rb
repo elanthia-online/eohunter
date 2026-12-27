@@ -11,7 +11,7 @@ RSpec.describe 'EOHunter with the opt-in coordination library (libeo)' do
   let(:clock) { [100.0] }
   let(:session) do
     EO::Coordination::Session.new(game: 'GS3', character: 'Bob', run_id: 'offline-hunt',
-                                  read_token: 'offline-integration-only', enabled: true, clock: -> { clock.first })
+                                  read_token: 'offline-integration-only-0123456789abcdef', enabled: true, clock: -> { clock.first })
   end
   let(:world) { FakeWorld.new }
   let(:engine) { EO::Engine::Engine.new(world: world, behaviors: [], interval: 0) }
@@ -24,7 +24,7 @@ RSpec.describe 'EOHunter with the opt-in coordination library (libeo)' do
   let(:adapter) { EO::Engine::Coordination::Adapter.new(publisher: session, report_reader: reader) }
   let(:client) do
     EO::Coordination::Client.new(descriptor: session.descriptor,
-                                 read_token: 'offline-integration-only', max_age: 1.0)
+                                 read_token: 'offline-integration-only-0123456789abcdef', max_age: 1.0)
   end
 
   before do
@@ -82,7 +82,7 @@ RSpec.describe 'EOHunter with the opt-in coordination library (libeo)' do
     expect(old_client.snapshot[:ok]).to be false
     engine.tick
     current = EO::Coordination::Client.new(descriptor: session.descriptor,
-                                           read_token: 'offline-integration-only')
+                                           read_token: 'offline-integration-only-0123456789abcdef')
     result = current.snapshot
     expect(result[:ok]).to be true
     expect(result[:payload]).to include(identity: session.identity, owner_tick: 2, ready: false)

@@ -24,12 +24,12 @@ RSpec.describe EO::Engine::Coordination::HoldPilot do
   let(:eligible) { ->(_world) { true } }
   let(:pilot) do
     described_class.new(engine: engine, session: session, peer: peer, safe_room: 1,
-                        control_token: 'dedicated-control-test-token', eligible: eligible, clock: -> { now.first })
+                        control_token: 'dedicated-control-test-token-0123456789', eligible: eligible, clock: -> { now.first })
   end
   let(:descriptor) { pilot.start }
   let(:client) do
     EO::Coordination::Operations::Client.new(
-      descriptor: descriptor, control_token: 'dedicated-control-test-token', local_identity: peer
+      descriptor: descriptor, control_token: 'dedicated-control-test-token-0123456789', local_identity: peer
     )
   end
 
@@ -210,7 +210,7 @@ RSpec.describe EO::Engine::Coordination::HoldPilot do
   it 'refuses to attach to an engine with hunting behaviors' do
     active = EO::Engine::Engine.new(world: world, behaviors: [EO::Engine::Behavior.new], interval: 0)
     expect do
-      described_class.new(engine: active, session: session, peer: peer, control_token: 'token',
+      described_class.new(engine: active, session: session, peer: peer, control_token: 'token-0123456789-0123456789-abcdef',
                           safe_room: 1, eligible: eligible)
     end.to raise_error(ArgumentError, /empty engine/)
   end

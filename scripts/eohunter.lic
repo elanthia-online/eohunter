@@ -195,8 +195,8 @@ rescue LoadError => e
   exit
 end
 # Script.loadlib loads libeo once a session; a copy older than this script needs is run again
-Script.run('libeo') if Gem::Version.new(::EO::VERSION) < Gem::Version.new('0.62.5')
-EO.require('0.62.5')
+Script.run('libeo') if Gem::Version.new(::EO::VERSION) < Gem::Version.new('0.65.18')
+EO.require('0.65.18')
 load File.join(SCRIPT_DIR, 'eohunter', 'engine.rb')
 
 # The script's own glue: wires a bigshot profile to the engine, reports

@@ -7,7 +7,7 @@ as one of its behaviors.
 
 ## Installing
 
-eohunter needs Lich 5.22.0 or later and libeo 0.62.5, the e-scripts' shared
+eohunter needs Lich 5.22.0 or later and libeo 0.65.18, the e-scripts' shared
 library (installed on its own, with `;lich5-update --update-gem=elanthia-online/libeo`). It installs as a Ruby gem that copies
 the scripts into Lich. Download `eohunter-<version>.gem` from the latest
 [GitHub release](https://github.com/elanthia-online/eohunter/releases),
