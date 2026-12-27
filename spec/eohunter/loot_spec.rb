@@ -68,7 +68,7 @@ RSpec.describe EO::Engine::Actions::Loot do
 end
 
 RSpec.describe EO::Engine::Loot::Library do
-  it 'builds a pass for a plain eloot or no script, so arguments or another script still run it' do
+  it 'builds a pass for a plain eloot, so arguments or another script still run it, and none is a plain LOOT' do
     settings = { skin_enable: false }
     stub_const('EO::Settings', Module.new)
     allow(EO::Settings).to receive(:load_profile).with('eloot').and_return(settings)
@@ -76,14 +76,15 @@ RSpec.describe EO::Engine::Loot::Library do
     expect(described_class.build(EO::Engine::Loot::Policy.new(script: 'eloot'))).to eq(:pass)
     expect(described_class.build(EO::Engine::Loot::Policy.new(script: 'eloot --fast'))).to be_nil
     expect(described_class.build(EO::Engine::Loot::Policy.new(script: 'myloot'))).to be_nil
-    expect(described_class.build(EO::Engine::Loot::Policy.new)).to eq(:pass)
+    expect(described_class.build(EO::Engine::Loot::Policy.new)).to be_nil
+    expect(described_class.build(EO::Engine::Loot::Policy.new(script: ''))).to be_nil
   end
 
-  it 'builds none without eloot settings, so no script named is a plain LOOT' do
+  it 'builds none for eloot without eloot settings, so the script runs' do
     stub_const('EO::Settings', Module.new)
     allow(EO::Settings).to receive(:load_profile).with('eloot').and_return(nil)
     stub_const('EO::Loot', Module.new { def self.build(*, **) = :pass })
-    expect(described_class.build(EO::Engine::Loot::Policy.new)).to be_nil
+    expect(described_class.build(EO::Engine::Loot::Policy.new(script: 'eloot'))).to be_nil
   end
 end
 

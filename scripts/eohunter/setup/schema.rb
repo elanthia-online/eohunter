@@ -58,7 +58,7 @@ module EO
       end
 
       COPY = {
-        'loot_script'                 => ['Loot script', 'The script that loots for you. With eloot, or left blank, eohunter loots with your eloot settings itself, without starting the script. Any other script is started. Blank with no eloot settings uses plain LOOT.'],
+        'loot_script'                 => ['Loot script', 'The script that loots for you. With eloot, eohunter loots with your eloot settings itself, without starting the script. Any other script is started. Left blank, each corpse gets a plain LOOT.'],
         'priority'                    => ['Priority targets', 'Switch to a creature that is earlier in your target list when one shows up. Off: finish the current target first.'],
         'delay_loot'                  => ['Delay looting', 'While creatures are still up, wait a moment between loot attempts instead of looting every kill at once.'],
         'loot_stance'                 => ['Loot in defensive', 'Go to defensive before looting while creatures are still up.'],

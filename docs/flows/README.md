@@ -12,4 +12,4 @@ One chart per scenario, drawn from the code. Each page names the files and metho
 | [A member dies](06-member-death.md) | The leader learns of a death from the follower's report. The profile's *When a member dies* and *Bring the body by* settings decide what happens. |
 | [The bounty cycle](07-bounty-cycle.md) | In `;eohunter bounties` mode a Bounty behavior sits above Rest and drives the guild errands. It hands control to a hunt when the task needs one, and takes it back when the hunt ends. |
 | [A bandit task](08-bandit-task.md) | A bandit task runs the profile named in ebounty's `bandits_profile`, then replaces the parts that depend on the task. |
-| [Looting a room](09-looting.md) | With eloot as the loot script, or none set, eohunter runs libeo's looting pass on your eloot settings in its own process, one step per tick, so a fight can still interrupt it. |
+| [Looting a room](09-looting.md) | With eloot as the loot script, eohunter runs libeo's looting pass on your eloot settings in its own process, one step per tick, so a fight can still interrupt it. |

@@ -110,17 +110,17 @@ module EO::Engine
 
     # eloot's looting run in our own thread: libeo's EO::Loot::Pass, built
     # from eloot's settings, in place of starting ;eloot. For a loot_script
-    # of plain "eloot" or none (arguments mean the player wants the script,
-    # and another name is that script), a libeo with EO::Loot.build, and
-    # eloot settings to read; otherwise nil, and the script runs, or plain
-    # LOOT with no script named.
+    # of plain "eloot" (arguments mean the player wants the script, another
+    # name is that script, and none is a plain LOOT, as bigshot does), a
+    # libeo with EO::Loot.build, and eloot settings to read; otherwise nil,
+    # and the script runs, or plain LOOT with no script named.
     module Library
       module_function
 
       # @param policy [Loot::Policy]
       # @return [EO::Loot::Pass, nil]
       def build(policy)
-        return nil unless ['', 'eloot'].include?(policy.script.to_s.strip)
+        return nil unless policy.script.to_s.strip == 'eloot'
         return nil unless defined?(::EO::Loot) && ::EO::Loot.respond_to?(:build) && defined?(::EO::Settings)
 
         settings = ::EO::Settings.load_profile('eloot')
