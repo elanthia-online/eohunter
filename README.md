@@ -7,7 +7,7 @@ as one of its behaviors.
 
 ## Installing
 
-eohunter needs Lich 5.22.0 or later and libeo 0.65.18, the e-scripts' shared
+eohunter needs Lich 5.28.0 or later and libeo 0.65.18, the e-scripts' shared
 library (installed on its own, with `;lich5-update --update-gem=elanthia-online/libeo`). It installs as a Ruby gem that copies
 the scripts into Lich. Download `eohunter-<version>.gem` from the latest
 [GitHub release](https://github.com/elanthia-online/eohunter/releases),
@@ -47,11 +47,13 @@ Profiles and settings under `data/` are never touched.
                                        tick, file, feed, help
 ```
 
-eohunter needs Lich 5.22.0 or later: the first release with all nine
-lich-5 pull requests it consumes (#1578 Stance, #1579 Stash, #1580
-Mana.pulse, #1581 Bank, #1583 the PSM readers, #1584 Fog, #1585 the spell
-refresh, #1586 Combat::Messages, #1587 bounded fput). On an older Lich the
-script refuses to start and says to update.
+eohunter needs Lich 5.28.0 or later, which carries the WebUI that the hunt
+editor and libeo's setup windows run in. It also consumes nine lich-5 pull
+requests (#1578 Stance, #1579 Stash, #1580 Mana.pulse, #1581 Bank, #1583 the
+PSM readers, #1584 Fog, #1585 the spell refresh, #1586 Combat::Messages,
+#1587 bounded fput), first released in 5.22.0. On a Lich older than 5.22.0
+the script refuses to start and says to update; on 5.22.0 to 5.27.x the
+hunt runs, but `;eohunter setup` says the editor needs a newer Lich.
 
 `;eohunter setup` opens a hunt editor in Lich's WebUI. Open a saved hunt,
 import a Bigshot profile as an unsaved copy, or start a new one; pick the

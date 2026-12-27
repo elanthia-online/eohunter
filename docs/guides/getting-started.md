@@ -5,7 +5,7 @@ you from nothing to a dry run and then a first hunt.
 
 ## What you need
 
-- Lich 5.22.0 or later. See [Core dependencies](core-dependencies.md)
+- Lich 5.28.0 or later. See [Core dependencies](core-dependencies.md)
   for what the engine uses from it. The script checks for the constants
   it needs at startup and refuses to start on an older Lich, saying to
   update.

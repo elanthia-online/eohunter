@@ -54,9 +54,9 @@ with `deader` on. **`stopped: leader_lost` / `member_lost`.** The group
 link went quiet past its deadline. **`stopped: engine_error`.** An
 exception; the message and frames are printed.
 
-**`eohunter: this Lich lacks <constant>; update Lich to 5.22.0 or later`.**
+**`eohunter: this Lich lacks <constant>; update Lich to 5.28.0 or later`.**
 The Lich running is older than 5.22.0, the first release with the core
-features the engine needs. Update Lich; see
+features the engine needs; 5.28.0 is the release eohunter asks for. Update Lich; see
 [Core dependencies](core-dependencies.md).
 
 **`stopped: loadout_stuck`.** The configured item was missing,

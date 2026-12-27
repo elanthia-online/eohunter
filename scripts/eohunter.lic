@@ -36,7 +36,7 @@
   contributors: Nisugi
           game: Gemstone
           tags: hunting, combat, eo
-      required: Lich >= 5.22.0
+      required: Lich >= 5.28.0
        version: 0.7.0
 
   Version Control:
@@ -108,7 +108,7 @@ v0.5.1 (2026-09-10)
 %w[Lich::Gemstone::Fog Lich::Gemstone::Combat::Messages Lich::Gemstone::Stance Lich::Gemstone::Mana].each do |const|
   next if Object.const_defined?(const)
 
-  Lich::Messaging.msg('error', "eohunter: this Lich lacks #{const}; update Lich to 5.22.0 or later")
+  Lich::Messaging.msg('error', "eohunter: this Lich lacks #{const}; update Lich to 5.28.0 or later")
   exit
 end
 
