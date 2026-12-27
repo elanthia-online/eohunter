@@ -7,7 +7,7 @@ completed-tick hook, but does not require its adapter.
 
 The library owns bounded transport, pair identity, tickets, replay protection,
 capacity and receipts. EOHunter owns safe-room eligibility and local pause/resume
-policy. It needs libeo 0.62.5; it does not depend on the closed Lich core
+policy. It needs libeo 0.65.18; it does not depend on the closed Lich core
 coordination proposal. The library's runtime integration requirements are in
 the coordination guide.
 
@@ -40,7 +40,8 @@ receipt does not establish shared movement readiness or enable group travel.
 ## Request and owner contract
 
 - One endpoint binds one exact session/run, one pinned peer identity and one
-  separately supplied control token. Use a different token from the read
+  separately supplied control token of at least 32 characters (libeo 0.65.0
+  refuses a shorter one). Use a different token from the read
   endpoint. Same-user credentials prevent accidental use, not hostile
   impersonation by another process with access to those credentials.
 - The library reserves an immutable request ID and arguments using a ticket

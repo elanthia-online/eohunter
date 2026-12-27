@@ -4,7 +4,7 @@ module EO::Engine
   # Opt-in coordination adapters; loading them never starts a listener.
   module Coordination
     # Independently distributed coordination-library API required by adapters.
-    LIBRARY_VERSION = '0.62.5'.freeze
+    LIBRARY_VERSION = '0.65.18'.freeze
 
     # Safe-room hold/release policy over libeo's generic coordination operations
     # interface. The library owns delivery, identity, replay and receipts; this

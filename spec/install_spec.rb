@@ -49,7 +49,7 @@ RSpec.describe EOHunter::Install do
 
     it 'takes its version from the engine and its Lich requirement from the script header' do
       expect(described_class.version).to match(/\A\d+\.\d+\.\d+\z/)
-      expect(described_class.required_lich).to eq('5.22.0')
+      expect(described_class.required_lich).to eq('5.28.0')
     end
   end
 
@@ -167,7 +167,7 @@ RSpec.describe EOHunter::Install do
       out, err, status = run('install', '--lich-dir', dir)
       expect(status).to be_success
       expect(out).to include('installed eohunter')
-      expect(err).to include('needs 5.22.0 or later')
+      expect(err).to include('needs 5.28.0 or later')
       expect(File).to exist(File.join(dir, 'scripts', 'eohunter.lic'))
       out, = run('doctor', '--lich-dir', dir)
       expect(out).to include('too old', "install: eohunter #{described_class.version}")

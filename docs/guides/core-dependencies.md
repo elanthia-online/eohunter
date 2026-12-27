@@ -2,7 +2,8 @@
 
 The engine leans on Lich for everything Lich can do: combat parsing,
 the PSM readers, the spell and effect state, item handling, routing,
-the group, the societies. It needs Lich 5.22.0 or later, the first
+the group, the societies. It needs Lich 5.28.0 or later (the WebUI
+the setup editor runs in); 5.22.0 was the first
 release carrying every lich-5 pull request below. This page lists what
 each provided and what in the engine uses it.
 
@@ -10,7 +11,7 @@ each provided and what in the engine uses it.
 
 `eohunter.lic` checks for a few constants before it loads the engine
 (`Lich::Gemstone::Fog`, `Combat::Messages`, `Stance`, `Mana`) and exits
-with a message to update Lich to 5.22.0 when one is missing. Those are
+with a message to update Lich to 5.28.0 when one is missing. Those are
 the sentinels; the full list below is what the engine actually uses.
 
 ## lich-5 pull requests the engine consumes

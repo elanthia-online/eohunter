@@ -31,7 +31,7 @@ If an existing policy callback can do those things, it is unsuitable for this
 read-only pilot.
 
 An illustrative explicit attachment, after explicitly loading compatible
-libeo 0.62.5 and constructing an enabled `EO::Coordination::Session`
+libeo 0.65.18 and constructing an enabled `EO::Coordination::Session`
 session and an existing engine, is:
 
 ```ruby
