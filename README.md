@@ -8,8 +8,21 @@ as one of its behaviors.
 ## Installing
 
 eohunter needs Lich 5.28.0 or later and libeo 0.65.18, the e-scripts' shared
-library (installed on its own, with `;lich5-update --update-gem=elanthia-online/libeo`). It installs as a Ruby gem that copies
-the scripts into Lich. Download `eohunter-<version>.gem` from the latest
+library. Add both once:
+
+```
+;lich5-update --add-gem=elanthia-online/libeo
+;lich5-update --add-gem=elanthia-online/eohunter
+```
+
+Lich installs the latest release of each, and a newer one when you log in
+after it comes out. `;lich5-update --gems` lists what is installed;
+`;lich5-update --update-gem=elanthia-online/eohunter` updates now, and
+`;lich5-update --remove-gem=elanthia-online/eohunter` stops following it.
+
+Without `;lich5-update`, or to install into a Lich it does not manage,
+eohunter installs as a Ruby gem that copies the scripts into Lich. Download
+`eohunter-<version>.gem` from the latest
 [GitHub release](https://github.com/elanthia-online/eohunter/releases),
 then, from the folder it is in:
 

@@ -191,7 +191,7 @@ begin
   Script.loadlib('libeo')
 rescue LoadError => e
   Lich::Messaging.msg('error', "eohunter needs libeo, the e-scripts' shared library (#{e.message}). " \
-                               'Install it with ;lich5-update --update-gem=elanthia-online/libeo')
+                               'Add it with ;lich5-update --add-gem=elanthia-online/libeo')
   exit
 end
 # Script.loadlib loads libeo once a session; a copy older than this script needs is run again
