@@ -19,7 +19,18 @@ you from nothing to a dry run and then a first hunt.
 
 ## Installing
 
-With the gem, the usual way. Download `eohunter-<version>.gem` from the
+The usual way is `;lich5-update`. Add libeo and eohunter once, and Lich
+installs and follows their releases:
+
+```
+;lich5-update --add-gem=elanthia-online/libeo
+;lich5-update --add-gem=elanthia-online/eohunter
+```
+
+`;lich5-update --update-gem=elanthia-online/eohunter` updates now.
+
+Without it, or for a Lich it does not manage, use the gem by hand. Download
+`eohunter-<version>.gem` from the
 latest [GitHub release](https://github.com/elanthia-online/eohunter/releases),
 then, from the folder it is in:
 
