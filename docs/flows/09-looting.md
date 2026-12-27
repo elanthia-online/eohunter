@@ -1,6 +1,6 @@
 # Looting a room
 
-With eloot as the loot script, or none set, eohunter runs libeo's looting pass on your eloot settings in its own process, one step per tick, so a fight can still interrupt it.
+With eloot as the loot script, eohunter runs libeo's looting pass on your eloot settings in its own process, one step per tick, so a fight can still interrupt it.
 
 ```mermaid
 flowchart TD
