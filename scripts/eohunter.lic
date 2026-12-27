@@ -37,10 +37,49 @@
           game: Gemstone
           tags: hunting, combat, eo
       required: Lich >= 5.28.0
-       version: 0.7.0
+       version: 0.8.0
 
   Version Control:
 Major_change.feature_addition.bugfix
+v0.8.0 (2026-12-27)
+  - a dead player here pauses the hunt, as bigshot does; ;unpause eohunter
+    to go on
+  - a follower's death reaches the leader, and group_member_died says what
+    it does: leave (rest, the body left behind), bring (group the body and
+    fog home), stop, or continue
+  - wounded_return says how a wounded rest leaves: loot (the default, as
+    before: a final loot when nothing here can act), wait (no loot), or now
+    (at once: no wait on followers, the leader drags who cannot follow, aid
+    and pulls wait, a wounded follower starts no fight)
+  - watchdog_return (off by default): a watchdog trip with creatures in the
+    room goes home instead of stopping the hunt there
+  - group_regroup_before_fog (off by default): before a fog the leader goes
+    to a follower in another room and groups one who fell out of the group
+  - loot_script eloot loots with eloot's settings through libeo without
+    starting the script; any other script is started as before; blank is a
+    plain LOOT, as in bigshot
+  - a follower stops attacking once the leader is resting, so its
+    roundtime clears and the group can leave
+  - during a rest a follower is left alone once it reaches the resting
+    room, so its resting scripts (eherbs, selling) can walk it to shops;
+    the leader calls everyone back only after all have finished their prep
+  - rest no longer holds control waiting out a rest away from the resting
+    room for a bounty forage while the mind clears, so a fight there is
+    fought; walking out of the resting room yourself does not end the rest
+  - the chain reducer is spent when the next hunt starts (or at a turn-in
+    still over the cap), not right after the turn-in: the rest absorbs at a
+    full head first
+  - Cleanse's tables, hazard finders, disarm search and trap texts come from
+    libeo (EO::Cleanse), which eohunter now loads; install libeo 0.65.18
+  - needs Lich 5.28.0 or later (the WebUI the hunt editor and libeo run in)
+  - a knocked-away weapon is saved on the list ecleanse keeps
+    (;ecleanse last disarm), so a death or restart does not lose it
+  - fix: recovering a disarm no longer stops at an earlier lost weapon
+    RECOVER ITEM turns up; that one comes off the list and the search goes on
+  - when the game says the disarm room holds nothing to recover, the search
+    stops and forgets what was saved there
+  - libeocoordination is now part of libeo (EO::Coordination); eohunter no
+    longer installs it, and an upgrade removes the old copy
 v0.7.0 (2026-11-11)
   - Ranger tracking as a hunt setting: track and track_creature, shown on
     What to hunt to Rangers only; track <creature> on the command line still
